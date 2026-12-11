@@ -1,12 +1,17 @@
-name: Test macOS Cloud
+name: Build on macOS Cloud
 on: [workflow_dispatch]
 
 jobs:
-  check-mac:
+  build-task:
     runs-on: macos-latest
     steps:
-      - name: เช็กข้อมูลเครื่อง Mac
+      - name: สร้างไฟล์บนเครื่อง Mac
         run: |
-          sw_vers
-          sysctl -n machdep.cpu.brand_string
-          echo "สวัสดีจากเครื่อง Mac บน Cloud!"
+          mkdir -p output
+          echo "ไฟล์นี้ถูกสร้างจากเครื่อง Mac บน Cloud ของจริง!" > output/hello-mac.txt
+
+      - name: ส่งไฟล์ออกมาให้ดาวน์โหลด
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-output
+          path: output/
