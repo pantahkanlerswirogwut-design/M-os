@@ -1,1 +1,12 @@
-runs-on: macos-latest
+name: Test macOS Cloud
+on: [workflow_dispatch]
+
+jobs:
+  check-mac:
+    runs-on: macos-latest
+    steps:
+      - name: เช็กข้อมูลเครื่อง Mac
+        run: |
+          sw_vers
+          sysctl -n machdep.cpu.brand_string
+          echo "สวัสดีจากเครื่อง Mac บน Cloud!"
